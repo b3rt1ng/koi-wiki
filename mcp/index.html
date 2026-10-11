@@ -1080,6 +1080,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1411,6 +1422,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notifications
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1499,7 +1521,8 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;mcp_activate&quot;</span><span class="p">:</span><span class="w">   </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;mcp_exec_allow&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;mcp_port&quot;</span><span class="p">:</span><span class="w">       </span><span class="mi">7331</span>
+<span class="w">    </span><span class="nt">&quot;mcp_port&quot;</span><span class="p">:</span><span class="w">       </span><span class="mi">7331</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;mcp_token&quot;</span><span class="p">:</span><span class="w">      </span><span class="s2">&quot;&lt;TOKEN&gt;&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>With <code>mcp_activate</code> set to <code>true</code>, the server starts on every launch. The flags above still work and take precedence for a single run. See <a href="../configuration/">Configuration</a>.</p>
@@ -1650,6 +1673,10 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 <td>linux, windows_ps</td>
 </tr>
 <tr>
+<td><code>koi_module_upload64</code></td>
+<td>linux, windows_ps</td>
+</tr>
+<tr>
 <td><code>koi_module_users</code></td>
 <td>linux, windows_ps</td>
 </tr>
@@ -1663,7 +1690,7 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </tr>
 </tbody>
 </table>
-<p>That is 24 tools total with exec enabled, 6 without.</p>
+<p>That is 25 tools total with exec enabled, 6 without.</p>
 <h3 id="server-context">Server context</h3>
 <p>Two things give the model its bearings without the operator having to explain the setup in every conversation.</p>
 <p>The first is the <code>instructions</code> string sent at <code>initialize</code>. It says what Koi is, whether this connection can execute anything, and the two rules that matter in practice: one command per session at a time, and prefer a module over a hand-written command. Clients surface it as system context, so it costs nothing per call.</p>
@@ -1751,6 +1778,14 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 <p><code>koi_list_sessions</code> shows the same thing in the <code>busy_with</code> field, so a well-behaved client knows to pick another session or wait.</p>
 <p><strong>The lock is per session.</strong> Two module runs on two different sessions really do run in parallel, and their output does not mix.</p>
 <p>Module output goes back to the client as the tool result rather than to your terminal, so an LLM running <code>peas</code> does not scribble over your prompt. Your own REPL output is unaffected while it runs.</p>
+<hr />
+<h2 id="notifications">Notifications</h2>
+<p>When an MCP client triggers a command, a module or a tunnel operation, the listener prints a one-line notice on your terminal so you always know what the LLM is doing:</p>
+<div class="highlight"><pre><span></span><code>  ~  23:16:42 MCP: exec whoami on session #1
+  ~  23:17:01 MCP: module sysinfo on session #2
+  ~  23:18:15 MCP: tunnel start 10.0.0.0/24 on session #1
+</code></pre></div>
+<p>The timestamp is shown in orange, the command or module name in gray, and the rest in white. The notice appears inline without disrupting your prompt or current session.</p>
 <hr />
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p><strong>Client says it cannot connect.</strong> Check the server is actually up. Unless <code>mcp_activate</code> is set to <code>true</code> in <code>~/.koi/config.json</code>, <code>--mcp</code> has to be passed on every launch, and it is easy to restart Koi without it:</p>

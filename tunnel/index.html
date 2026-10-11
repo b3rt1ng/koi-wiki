@@ -1195,12 +1195,12 @@ nmap -sT 10.10.20.0/24
 <h2 id="how-it-works">How It Works</h2>
 <p>Two halves:</p>
 <ul>
-<li><strong>Proxy</strong>: your side. It owns a TUN interface (<code>tunelN</code>) and the routes into the target network. Creating a TUN needs root, so this is the only privileged part.</li>
+<li><strong>Proxy</strong>: your side. It owns a TUN interface (<code>KoiN</code>) and the routes into the target network. Creating a TUN needs root, so this is the only privileged part.</li>
 <li><strong>Agent</strong>: the target side. It runs a TCP/IP stack in userland and terminates connections with ordinary <code>socket()</code> calls: no root, no raw sockets. Because it uses normal sockets, connections into the internal network appear to come from the pivot itself.</li>
 </ul>
 <div class="highlight"><pre><span></span><code>   you                          session                       target net
 ┌──────────┐                 ┌──────────┐                  ┌──────────┐
-│ tunelN   │  IP packets     │  TLS 1.3 │   IP packets     │ userland │
+│ KoiN   │  IP packets     │  TLS 1.3 │   IP packets     │ userland │
 │  (root)  │ ───────────────▶│   PSK    │ ───────────────▶ │ TCP stack│──▶ socket()
 └──────────┘ ◀───────────────└──────────┘ ◀─────────────── └──────────┘
 </code></pre></div>
@@ -1230,21 +1230,21 @@ tunnel stop &lt;id&gt;               # tear it all down
 <div class="highlight"><pre><span></span><code>koi ❯ tunnel start 1 192.168.50.0/24
 ~  Bringing up tunnel for session #1 …
 ?  sudo password: (hidden)
-~    create tunel0 (owner you) …
+~    create Koi0 (owner you) …
 ~    address 240.0.0.1/24 …
 ~    route 192.168.50.0/24 …
 ~  Uploading agent (57626 bytes) …
 ~  Launching agent → dials back to 10.0.0.5:11601 …
-✔  Tunnel tunel0 up on session #1, agent connected.
+✔  Tunnel Koi0 up on session #1, agent connected.
 </code></pre></div>
 <p>Then, from any normal shell on your host:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://192.168.50.10/
 </code></pre></div>
 <p>Check it:</p>
 <div class="highlight"><pre><span></span><code>koi ❯ tunnel status 1
-╭──────── tunnel tunel0 ─────────╮
+╭──────── tunnel Koi0 ─────────╮
 │  State     : up                │
-│  Interface : tunel0            │
+│  Interface : Koi0            │
 │  Routes    : 192.168.50.0/24   │
 │  Agent     : connected         │
 │  Packets   : rx 42 / tx 39     │
@@ -1252,9 +1252,9 @@ tunnel stop &lt;id&gt;               # tear it all down
 </code></pre></div>
 <p>Add routes later by stopping and starting again with more CIDRs. Malformed CIDRs are rejected up front.</p>
 <h2 id="multiple-tunnels">Multiple Tunnels</h2>
-<p>Each session gets its own tunnel, its own interface (<code>tunel0</code>, <code>tunel1</code>, …) and its own port (<code>11601</code>, <code>11602</code>, …). Two tunnels cannot route the same network: if a CIDR overlaps one already carried by another session, <code>tunnel start</code> refuses it and names the conflict, so your routing table stays unambiguous when pivoting through several hosts at once.</p>
+<p>Each session gets its own tunnel, its own interface (<code>Koi0</code>, <code>Koi1</code>, …) and its own port (<code>11601</code>, <code>11602</code>, …). Two tunnels cannot route the same network: if a CIDR overlaps one already carried by another session, <code>tunnel start</code> refuses it and names the conflict, so your routing table stays unambiguous when pivoting through several hosts at once.</p>
 <h2 id="cleanup">Cleanup</h2>
-<p><code>tunnel stop &lt;id&gt;</code> kills the remote agent, stops the relay, and removes the interface and its routes. It also happens on its own: if the session dies or you quit Koi, its tunnel is torn down for you, so you never leave a dangling <code>tunelN</code> or a stray agent behind.</p>
+<p><code>tunnel stop &lt;id&gt;</code> kills the remote agent, stops the relay, and removes the interface and its routes. It also happens on its own: if the session dies or you quit Koi, its tunnel is torn down for you, so you never leave a dangling <code>KoiN</code> or a stray agent behind.</p>
 <h2 id="over-mcp">Over MCP</h2>
 <p>The tunnel is exposed to MCP clients so an LLM can inspect and drive pivots. <code>koi_tunnel_list</code> and <code>koi_tunnel_status</code> are read-only; <code>koi_tunnel_start</code> and <code>koi_tunnel_stop</code> require <code>--mcp-allow-exec</code>, like <code>koi_exec</code>. Because MCP has no terminal, <code>koi_tunnel_start</code> never prompts: run Koi as root or have valid cached <code>sudo</code> credentials, otherwise it fails cleanly. No password is ever sent over the MCP channel. See <a href="../mcp/">MCP Server</a>.</p>
 <h2 id="limitations">Limitations</h2>
