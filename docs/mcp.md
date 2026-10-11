@@ -49,7 +49,8 @@ All three switches take their default from `~/.koi/config.json`, so you can enab
 {
     "mcp_activate":   true,
     "mcp_exec_allow": false,
-    "mcp_port":       7331
+    "mcp_port":       7331,
+    "mcp_token":      "<TOKEN>"
 }
 ```
 
@@ -135,11 +136,12 @@ One tool per module, generated from the module's own `arguments` spec. Drop a ne
 | `koi_module_sharphound` | windows_ps |
 | `koi_module_sysinfo` | linux, windows_ps |
 | `koi_module_upload` | linux, windows_ps |
+| `koi_module_upload64` | linux, windows_ps |
 | `koi_module_users` | linux, windows_ps |
 | `koi_module_wifi` | linux |
 | `koi_module_winscalate` | windows_ps |
 
-That is 24 tools total with exec enabled, 6 without.
+That is 25 tools total with exec enabled, 6 without.
 
 ### Server context
 
@@ -262,6 +264,20 @@ Session #1 is busy (held by interact)
 **The lock is per session.** Two module runs on two different sessions really do run in parallel, and their output does not mix.
 
 Module output goes back to the client as the tool result rather than to your terminal, so an LLM running `peas` does not scribble over your prompt. Your own REPL output is unaffected while it runs.
+
+---
+
+## Notifications
+
+When an MCP client triggers a command, a module or a tunnel operation, the listener prints a one-line notice on your terminal so you always know what the LLM is doing:
+
+```
+  ~  23:16:42 MCP: exec whoami on session #1
+  ~  23:17:01 MCP: module sysinfo on session #2
+  ~  23:18:15 MCP: tunnel start 10.0.0.0/24 on session #1
+```
+
+The timestamp is shown in orange, the command or module name in gray, and the rest in white. The notice appears inline without disrupting your prompt or current session.
 
 ---
 
