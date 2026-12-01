@@ -101,7 +101,6 @@ Do not put a C2 control plane on a public interface just because it has a token 
 | `koi_status` | The listener itself: version, bind address, port, local interfaces, uptime, modes, transfer ports |
 | `koi_list_sessions` | Every session with OS, PTY state, uptime, tag, and whether it is busy |
 | `koi_list_modules` | Available modules, their arguments and supported platforms |
-| `koi_tag` | Set or clear a tag on a session |
 | `koi_tunnel_list` | Every active L3 pivot tunnel: interface, routed CIDRs, agent state, packet counts |
 | `koi_tunnel_status` | One session's tunnel: state, routes, agent connection, packets, uptime |
 
@@ -109,6 +108,7 @@ Do not put a C2 control plane on a public interface just because it has a token 
 
 | Tool | What it does |
 |---|---|
+| `koi_tag` | Set or clear a tag on a session |
 | `koi_exec` | Run one shell command on a session, returns stdout and exit code |
 | `koi_tunnel_start` | Bring up an L3 pivot on a session: create the TUN, deploy the agent, route CIDRs |
 | `koi_tunnel_stop` | Tear down a session's tunnel: kill the agent, remove the interface and routes |
@@ -127,21 +127,21 @@ One tool per module, generated from the module's own `arguments` spec. Drop a ne
 | `koi_module_armory` | windows_ps |
 | `koi_module_download` | linux, windows_ps |
 | `koi_module_duplicate` | linux, windows_ps |
-| `koi_module_env` | linux, windows_ps |
 | `koi_module_ligolo` | linux, windows_ps |
-| `koi_module_netscan` | linux |
+| `koi_module_netscan` | linux, windows_ps |
 | `koi_module_peas` | linux, windows_ps |
 | `koi_module_ps` | linux, windows_ps |
 | `koi_module_secrets` | linux, windows_ps |
 | `koi_module_sharphound` | windows_ps |
+| `koi_module_sshpersist` | linux |
 | `koi_module_sysinfo` | linux, windows_ps |
 | `koi_module_upload` | linux, windows_ps |
-| `koi_module_upload64` | linux, windows_ps |
+| `koi_module_upload64` | linux, windows_ps, windows_cmd |
 | `koi_module_users` | linux, windows_ps |
-| `koi_module_wifi` | linux |
+| `koi_module_wifi` | linux, windows_ps |
 | `koi_module_winscalate` | windows_ps |
 
-That is 25 tools total with exec enabled, 6 without.
+That is 28 tools total with exec enabled, 5 without.
 
 ### Server context
 
@@ -202,7 +202,7 @@ The client can list them and read them. ANSI escapes are stripped on the way out
 
 ## Connecting A Client
 
-Any client that speaks MCP over streamable HTTP works. The endpoint is `http://127.0.0.1:7331/mcp` and the token goes in an `Authorization: Bearer` header.
+Any client that speaks MCP over HTTP works. The server accepts JSON-RPC 2.0 POSTs on `http://127.0.0.1:7331/mcp` and the token goes in an `Authorization: Bearer` header.
 
 ### Claude Code
 
@@ -241,11 +241,10 @@ TOKEN=$(python3 -c "import json,os;print(json.load(open(os.path.expanduser('~/.k
 curl -s -X POST http://127.0.0.1:7331/mcp \
   -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}'
 ```
 
-You should get a `200` with an `mcp-session-id` header and a `serverInfo` naming `koi`. Without the header you get a `401`, which is the fastest way to tell "wrong token" from "server not running".
+You should get a `200` with a JSON-RPC response containing `serverInfo` naming `koi`. Without the token you get a `401`, which is the fastest way to tell "wrong token" from "server not running".
 
 ---
 

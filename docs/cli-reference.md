@@ -9,7 +9,8 @@ These commands are available from the main `koi` prompt.
 | `ls` | `l`, `list` | `ls` | List all active sessions |
 | `go` | `g`, `interact` | `go <id\|tag>` | Enter a session interactively |
 | `upgrade` | `u` | `upgrade <id\|tag>` | Upgrade a session to a full PTY |
-| `kill` | - | `kill <id\|tag>` | Terminate and remove a session |
+| `encrypt` | `tls` | `encrypt <id\|tag>` | Upgrade a session to TLS-encrypted traffic |
+| `kill` | `rm`, `terminate` | `kill <id\|tag>` | Terminate and remove a session |
 | `tag` | - | `tag <id\|tag> [name]` | Assign or clear a tag on a session |
 | `setshell` | `sh` | `setshell <id\|tag> <type>` | Manually set the OS type of a session |
 | `run` | - | `run <module> <id\|tag> [args...]` | Run a module against a session |
@@ -19,10 +20,14 @@ These commands are available from the main `koi` prompt.
 | `tunnel` | `tun` | `tunnel <start\|status\|stop> <id> [cidr...]` | Manage a background L3 pivot tunnel on a session |
 | `payload` | `p` | `payload [iface]` | Print reverse shell payloads |
 | `obfuscator` | `obs`, `cook` | `obfuscator [iface]` | Open the interactive payload obfuscator |
+| `import` | - | `import <path>` | Import an external module from a .py file |
+| `unimport` | - | `unimport <name>` | Remove a previously imported external module |
+| `ifconfig` | `ipconfig` | `ifconfig` | Show local interfaces and IPs |
+| `settings` | `tweaks` | `settings` | Interactive config editor |
 | `logs` | `log` | `logs` | List recorded session logs |
 | `start` | - | `start` | Resume accepting new connections |
 | `stop` | - | `stop` | Pause the listener, refuse new connections |
-| `help` | `h`, `?` | `help` | Show the command reference |
+| `help` | `h`, `?` | `help [-a] [command]` | Show common commands, `-a` for all, or details on one |
 | `exit` | `quit` | `exit` | Shut down the listener cleanly |
 
 ---
@@ -61,6 +66,12 @@ Promotes a raw shell to a fully interactive PTY. The method depends on the detec
 - **Windows:** fetches and executes [ConPtyShell](https://github.com/antonioCoco/ConPtyShell) via a local HTTP staging server.
 
 The session logger is started at this point. See [Logging & Review](logs.md).
+
+---
+
+### `encrypt <id|tag>`
+
+Wraps an existing session in TLS. Koi sends a small Python (Linux) or PowerShell (Windows) payload that reconnects over TLS on the same port. The cleartext session is replaced in place, nothing else changes: the id, tag, upgrade state and log all carry over.
 
 ---
 
@@ -124,9 +135,11 @@ Turns credentials you already own into a session. Koi delivers a reverse shell p
 koi ❯ connect ssh root@10.10.14.7
 koi ❯ connect ssh root:hunter2@10.10.14.7
 koi ❯ connect ssh -p 2222 -i ~/.ssh/id_ed25519 deploy@10.10.14.7
+koi ❯ connect winrm admin:P@ssw0rd@10.10.14.7
+koi ❯ connect winrm CORP\admin%aad3b435b51404eeaad3b435b51404ee@10.10.14.7
 ```
 
-`ssh` is currently the only transport. Extra arguments are passed through to it untouched. The callback address is derived from your routing table, and the session survives the `ssh` process exiting. See [Connecting Out](connect.md) for the full picture.
+Available transports: `ssh` and `winrm`. `ssh` passes extra arguments through to the `ssh` binary untouched, and the callback address is derived from your routing table. `winrm` uses NTLMv2 auth with pure Python, no external dependencies. See [Connecting Out](connect.md) for the full picture.
 
 ---
 
@@ -158,6 +171,44 @@ koi ❯ payload          # all interfaces
 ### `obfuscator [iface]`
 
 Opens the interactive TUI obfuscator to layer obfuscation techniques on a payload. Can also be launched as a standalone command: `koifuscator [iface]`.
+
+---
+
+### `import <path>`
+
+Loads an external module from a `.py` file on disk. The file must define a `KoiModule` subclass with a unique `name`. The module becomes immediately available and persists across restarts (the path is stored in `~/.koi/modules.json`).
+
+```
+koi ❯ import /home/user/tools/my_enum.py
+```
+
+Name collisions with built-in modules or other imports are rejected with a clear error.
+
+---
+
+### `unimport <name>`
+
+Removes a previously imported external module by its `name`. Built-in modules cannot be removed. The module disappears immediately from `modules` and `run`.
+
+```
+koi ❯ unimport my_enum
+```
+
+---
+
+### `ifconfig`
+
+Prints local network interfaces and their IP addresses. Handy for picking the right callback interface when crafting payloads.
+
+Alias: `ipconfig`.
+
+---
+
+### `settings`
+
+Opens an interactive configuration editor in the terminal. Navigate with arrow keys, Enter to toggle booleans or edit values, Esc to save and quit. Changes are written to `~/.koi/config.json` and apply immediately. Invalid values are shown in red and skipped on save.
+
+Alias: `tweaks`.
 
 ---
 
@@ -199,7 +250,7 @@ koireview [log] [-c / --clear]
 | Usage | Effect |
 |---|---|
 | `koireview` | List all available log files |
-| `koireview <name>` | Replay a session log with timestamps |
+| `koireview <name>` | Replay a session log. Filters PTY keystroke echo for clean output |
 | `koireview -c` | Delete all log files |
 | `koireview <name> -c` | Delete a specific log file |
 

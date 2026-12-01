@@ -116,7 +116,7 @@ with open(local_path, "wb") as f:
 The built-in cache stores files locally under `~/.koi/cache/` so they remain available even when the operator is offline. It is a simple key-value store, the fallback logic is up to the module author.
 
 ```python
-from koi.utils.cache import put_cache, get_cache, has_cache, cache_path
+from koi.utils.cache import put_cache, get_cache, cache_path, fetch_or_cache
 ```
 
 ### `put_cache(name, data) -> None`
@@ -137,10 +137,6 @@ if raw is None:
     raw = download_from_github()
     put_cache("my_tool.exe", raw)
 ```
-
-### `has_cache(name) -> bool`
-
-Check existence without reading.
 
 ### `cache_path(name) -> Path`
 

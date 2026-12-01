@@ -23,22 +23,24 @@ Still on the list:
 
 Koi is effective against casual and mid-tier defensive solutions but remains relatively detectable against enterprise-grade EDRs.
 
-Planned improvements:
+Already landed:
 
-- TLS-encrypted communications
+- TLS-encrypted communications (`encrypt` command, per-session)
+
+Planned:
+
 - HTTP/S transport support
 - Better in-memory execution
-- Alternative payload delivery methods (using a CVE POC support maybe ?)
+- Alternative payload delivery methods (CVE POC support)
 - Obfuscation applied to all outgoing PowerShell commands, not just payloads (currently obfuscation is only used during the ConPtyShell upgrade)
 
 ---
 
 ## Logging improvements
 
-Session logging exists and works, but is still primitive.
+Session logging exists and works. The `koireview` renderer now filters PTY keystroke echo, strips prompt fragments and shows clean command/output pairs.
 
-Planned work:
+Still planned:
 
 - Smarter interaction tracking
 - Module output logged separately from raw I/O
-- better `koireview` rendering

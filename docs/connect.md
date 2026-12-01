@@ -21,6 +21,7 @@ Alias: `conn`.
 | Transport | Target syntax | Requires |
 |---|---|---|
 | `ssh` | `<[user[:pass]@]host>` | `ssh` on your machine, `sshpass` for password auth |
+| `winrm` | `<[domain\]user[:pass\|%nthash]@host[:port]>` | Nothing extra (pure Python) |
 
 Everything after the target is passed straight through to the transport binary, so any flag you would normally use still works:
 
@@ -29,6 +30,9 @@ koi ❯ connect ssh root@10.10.14.7
 koi ❯ connect ssh root:hunter2@10.10.14.7
 koi ❯ connect ssh -p 2222 -i ~/.ssh/id_ed25519 deploy@10.10.14.7
 koi ❯ connect ssh -J bastion@1.2.3.4 root@10.0.0.9
+koi ❯ connect winrm admin:P@ssw0rd@10.10.14.7
+koi ❯ connect winrm CORP\admin%aad3b435b51404eeaad3b435b51404ee@10.10.14.7
+koi ❯ connect winrm admin:P@ss@10.10.14.7:5986
 ```
 
 The inline `user:pass@host` form is a Koi extension, `ssh` itself does not accept it. Koi splits the password out and feeds it to `sshpass` instead.
@@ -46,6 +50,9 @@ The transport is only the **delivery vector**. It does not carry the session.
 5. The remote shell detaches itself (`setsid` + `nohup`) and calls back.
 6. The transport command exits.
 7. The callback hits the listener and registers as a normal session.
+
+!!! note "WinRM is different"
+    The flow above describes payload-based transports like `ssh`. WinRM is a **direct** transport: it opens a PowerShell session over WS-Management and the traffic stays on that channel. There is no callback, no detached process, and no dependency on the listener port being reachable from the target. The session registers as `windows_ps` immediately.
 
 Because of step 5, **the session outlives the `ssh` process**. `ssh` connects, fires the payload, and quits within a second or two, the shell it spawned keeps living on its own socket. Nothing downstream, modules, upgrades, logging, treats a `connect` session differently from one you caught by pasting a payload by hand.
 
@@ -96,7 +103,9 @@ This is also why `connect` takes no interface argument, while `payload` and `obf
 
 ---
 
-## Authentication (ssh)
+## Authentication
+
+### SSH
 
 Koi settles authentication *before* running anything, so `ssh` never drops into its own password prompt, which would drag the host key question along with it into a half-driven terminal.
 
@@ -114,6 +123,18 @@ A few details worth knowing:
 - **The command stays in your history.** An inline `user:pass@host` is recallable with ↑ like any other command, password included. Koi's history is in-memory only, never written to disk, and dies with the process.
 - **Host keys are accepted on first sight.** Koi injects `-o StrictHostKeyChecking=accept-new` unless you already passed your own `StrictHostKeyChecking` value, in which case yours wins.
 - **`sshpass` exit codes are translated.** Code `5` is reported as *invalid or incorrect password*, code `6` as *host key unknown or changed*, rather than a bare number.
+
+### WinRM
+
+| What you typed | What Koi does |
+|---|---|
+| `user:pass@host` | Password auth over NTLMv2 |
+| `user%nthash@host` | Pass-the-hash (32 hex chars) |
+| `DOMAIN\user:pass@host` | Domain-joined auth |
+| `user@host` (no pass, no hash) | Prompts for the password |
+| `user@host:5986` | Custom port (default is 5985) |
+
+WinRM auth is pure Python, no external tools needed. The NTLM handshake and WS-Management framing are handled internally.
 
 ---
 
@@ -151,7 +172,10 @@ Host completion is transport-specific: each transport supplies its own candidate
 src/koi/utils/connect/
 ├── __init__.py   # TRANSPORTS registry + get_transport()
 ├── base.py       # Target dataclass + Transport base class
-└── ssh.py        # SshTransport
+├── ntlm.py       # NTLMv2 auth (used by WinRM)
+├── ssh.py        # SshTransport
+├── winrm.py      # WinrmTransport
+└── wsman.py      # WS-Management client (used by WinRM)
 ```
 
 A new transport is one file: subclass `Transport`, set three strings, implement two methods.

@@ -75,7 +75,7 @@ koireview 20250530-142301-1-192.168.1.42.log
 koireview 192.168.1.42        # partial match on filename
 ```
 
-The review renderer strips ANSI sequences, deduplicates echoed commands, hides Koi-internal markers, and formats the output with timestamps:
+The review renderer filters PTY keystroke echo, strips ANSI sequences and prompt fragments, deduplicates echoed commands, hides Koi-internal markers and formats the output with timestamps. Only actual commands and their output are shown.
 
 ```
 ──────────────────────────────────────────────────────────────────

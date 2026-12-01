@@ -33,10 +33,10 @@ If the file doesn't exist yet, Koi creates it on startup, pre-filled with the bu
     },
 
     "timeouts": {
-        "exec_command":   30,
-        "exec_query":     10,
-        "upload":         30,
-        "download":       300,
+        "exec_command":   120,
+        "exec_query":     120,
+        "upload":         240,
+        "download":       360,
         "http_fetch":     60,
         "session_detect": 4.0
     },
@@ -82,10 +82,10 @@ Controls how long Koi waits before giving up on various operations, in seconds:
 
 | Key | Default | Used for |
 |-----|---------|----------|
-| `exec_command` | `30` | `exec` / `exec_stream`, running a full command on the remote session |
-| `exec_query` | `10` | Short internal queries (e.g. OS detection, `Test-Path` checks) |
-| `upload` | `30` | Transferring a file to the remote target |
-| `download` | `300` | Transferring a file from the remote target |
+| `exec_command` | `120` | `exec` / `exec_stream`, running a full command on the remote session |
+| `exec_query` | `120` | Short internal queries (e.g. OS detection, `Test-Path` checks) |
+| `upload` | `240` | Transferring a file to the remote target |
+| `download` | `360` | Transferring a file from the remote target |
 | `http_fetch` | `60` | Downloading external tools/releases (ligolo, SharpHound, mimikatz, PEAS...) |
 | `session_detect` | `4.0` | Probing a fresh connection to detect its OS and shell type |
 

@@ -1,6 +1,6 @@
 # Module Development - Overview
 
-Koi modules are self-contained Python classes that extend `KoiModule`. Each module represents one capability (enumeration, file transfer, pivoting, etc.) and is automatically discovered by the framework when placed in `src/koi/modules/`.
+Koi modules are self-contained Python classes that extend `KoiModule`. Each module represents one capability (enumeration, file transfer, pivoting, etc.) and is automatically discovered by the framework. Built-in modules live in `src/koi/modules/`, and you can also load external modules from anywhere on disk with the `import` command.
 
 A module gets a live `Session` object injected at construction time. Through the base class it has access to helpers for executing remote commands, transferring files, printing output, and managing the connection, without ever touching the raw socket directly.
 
@@ -22,7 +22,7 @@ class MyModule(KoiModule):
         self.ok(f"Running as: {result.stdout.strip()}")
 ```
 
-Save it as `src/koi/modules/my_module.py`. The framework auto-discovers it on startup, or immediately with `reload`.
+Save it as `src/koi/modules/my_module.py`, or anywhere on disk and load it with `import /path/to/my_module.py`. Built-in modules in `src/koi/modules/` are auto-discovered on startup, or immediately with `reload`.
 
 !!! note "Filename vs Module Name"
     The **filename** doesn't have to match the module's `name` attribute. The framework uses dynamic module discovery (`pkgutil`) to find all Python files, then inspects each one for `KoiModule` subclasses. The `name` attribute is what matters, that's the CLI identifier (`run <name> <id>`). For example, `get_users.py` defines a module with `name = "users"`, called as `run users <id>`.
@@ -169,4 +169,4 @@ class HelloModule(KoiModule):
         })
 ```
 
-Save it as `src/koi/modules/hello.py` and run `reload` in the koi prompt to load it immediately.
+Save it as `src/koi/modules/hello.py` and run `reload`, or save it anywhere and run `import /path/to/hello.py`.

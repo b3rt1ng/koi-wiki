@@ -105,7 +105,7 @@ Omitting the name clears the tag:
 koi ❯ tag dc01
 ```
 
-Tags must be unique across active sessions and are accepted anywhere an `<id>` is expected.
+Tags must be unique across active sessions and are accepted anywhere an `<id>` is expected. When a tag is set, it replaces the numeric id in tab completion. The id still works if typed manually.
 
 ---
 

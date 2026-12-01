@@ -2,9 +2,23 @@
 
 ## Installation
 
-Koi is distributed as a Python package and managed with `pipx`, which keeps it isolated from the system Python.
+### Kali Linux (apt)
 
-### For users
+Koi is packaged in the official Kali repositories:
+
+```bash
+sudo apt install koi
+```
+
+To update later:
+
+```bash
+sudo apt update && sudo apt upgrade koi
+```
+
+### Other distributions (pipx)
+
+On systems without the Kali repos, install from PyPI with `pipx`:
 
 ```bash
 pipx install koi-handler
@@ -102,6 +116,6 @@ Defaults marked "config" are read from `~/.koi/config.json` and can be changed t
 
 ## Getting help
 
-From inside the listener prompt, type `help` to see all available commands with their syntax.
+From inside the listener prompt, type `help` to see the most common commands. Use `help -a` for the full list, or `help <command>` for details on a specific command.
 
 See [CLI Reference](cli-reference.md) for the full command documentation.

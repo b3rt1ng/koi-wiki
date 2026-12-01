@@ -26,7 +26,10 @@
 ## Quick start
 
 ```bash
-# Install
+# Kali
+sudo apt install koi
+
+# Other distros
 pipx install koi-handler
 
 # Start the listener
