@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1572,10 +1572,6 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 <td>Available modules, their arguments and supported platforms</td>
 </tr>
 <tr>
-<td><code>koi_tag</code></td>
-<td>Set or clear a tag on a session</td>
-</tr>
-<tr>
 <td><code>koi_tunnel_list</code></td>
 <td>Every active L3 pivot tunnel: interface, routed CIDRs, agent state, packet counts</td>
 </tr>
@@ -1594,6 +1590,10 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>koi_tag</code></td>
+<td>Set or clear a tag on a session</td>
+</tr>
 <tr>
 <td><code>koi_exec</code></td>
 <td>Run one shell command on a session, returns stdout and exit code</td>
@@ -1637,16 +1637,12 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 <td>linux, windows_ps</td>
 </tr>
 <tr>
-<td><code>koi_module_env</code></td>
-<td>linux, windows_ps</td>
-</tr>
-<tr>
 <td><code>koi_module_ligolo</code></td>
 <td>linux, windows_ps</td>
 </tr>
 <tr>
 <td><code>koi_module_netscan</code></td>
-<td>linux</td>
+<td>linux, windows_ps</td>
 </tr>
 <tr>
 <td><code>koi_module_peas</code></td>
@@ -1665,6 +1661,10 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 <td>windows_ps</td>
 </tr>
 <tr>
+<td><code>koi_module_sshpersist</code></td>
+<td>linux</td>
+</tr>
+<tr>
 <td><code>koi_module_sysinfo</code></td>
 <td>linux, windows_ps</td>
 </tr>
@@ -1674,7 +1674,7 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </tr>
 <tr>
 <td><code>koi_module_upload64</code></td>
-<td>linux, windows_ps</td>
+<td>linux, windows_ps, windows_cmd</td>
 </tr>
 <tr>
 <td><code>koi_module_users</code></td>
@@ -1682,7 +1682,7 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </tr>
 <tr>
 <td><code>koi_module_wifi</code></td>
-<td>linux</td>
+<td>linux, windows_ps</td>
 </tr>
 <tr>
 <td><code>koi_module_winscalate</code></td>
@@ -1690,7 +1690,7 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </tr>
 </tbody>
 </table>
-<p>That is 25 tools total with exec enabled, 6 without.</p>
+<p>That is 28 tools total with exec enabled, 5 without.</p>
 <h3 id="server-context">Server context</h3>
 <p>Two things give the model its bearings without the operator having to explain the setup in every conversation.</p>
 <p>The first is the <code>instructions</code> string sent at <code>initialize</code>. It says what Koi is, whether this connection can execute anything, and the two rules that matter in practice: one command per session at a time, and prefer a module over a hand-written command. Clients surface it as system context, so it costs nothing per call.</p>
@@ -1738,7 +1738,7 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 </ul>
 <hr />
 <h2 id="connecting-a-client">Connecting A Client</h2>
-<p>Any client that speaks MCP over streamable HTTP works. The endpoint is <code>http://127.0.0.1:7331/mcp</code> and the token goes in an <code>Authorization: Bearer</code> header.</p>
+<p>Any client that speaks MCP over HTTP works. The server accepts JSON-RPC 2.0 POSTs on <code>http://127.0.0.1:7331/mcp</code> and the token goes in an <code>Authorization: Bearer</code> header.</p>
 <h3 id="claude-code">Claude Code</h3>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>--transport<span class="w"> </span>http<span class="w"> </span>koi<span class="w"> </span>http://127.0.0.1:7331/mcp<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--header<span class="w"> </span><span class="s2">&quot;Authorization: Bearer YOUR_TOKEN&quot;</span>
@@ -1765,10 +1765,9 @@ koi<span class="w"> </span>--mcp<span class="w"> </span>--mcp-port<span class="w
 curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:7331/mcp<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Accept: application/json, text/event-stream&#39;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-06-18&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;curl&quot;,&quot;version&quot;:&quot;1&quot;}}}&#39;</span>
 </code></pre></div>
-<p>You should get a <code>200</code> with an <code>mcp-session-id</code> header and a <code>serverInfo</code> naming <code>koi</code>. Without the header you get a <code>401</code>, which is the fastest way to tell "wrong token" from "server not running".</p>
+<p>You should get a <code>200</code> with a JSON-RPC response containing <code>serverInfo</code> naming <code>koi</code>. Without the token you get a <code>401</code>, which is the fastest way to tell "wrong token" from "server not running".</p>
 <hr />
 <h2 id="concurrency">Concurrency</h2>
 <p>Every MCP operation that touches a shell takes the session's I/O lock with a 10 second timeout. Two things follow from that.</p>
@@ -1845,10 +1844,10 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

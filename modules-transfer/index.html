@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -849,17 +849,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#has_cachename-bool" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        has_cache(name) -&gt; bool
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#cache_pathname-path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1221,17 +1210,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#has_cachename-bool" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        has_cache(name) -&gt; bool
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#cache_pathname-path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1410,7 +1388,7 @@
 <hr />
 <h2 id="local-cache">Local Cache</h2>
 <p>The built-in cache stores files locally under <code>~/.koi/cache/</code> so they remain available even when the operator is offline. It is a simple key-value store, the fallback logic is up to the module author.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">koi.utils.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_cache</span><span class="p">,</span> <span class="n">get_cache</span><span class="p">,</span> <span class="n">has_cache</span><span class="p">,</span> <span class="n">cache_path</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">koi.utils.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">put_cache</span><span class="p">,</span> <span class="n">get_cache</span><span class="p">,</span> <span class="n">cache_path</span><span class="p">,</span> <span class="n">fetch_or_cache</span>
 </code></pre></div>
 <h3 id="put_cachename-data-none"><code>put_cache(name, data) -&gt; None</code></h3>
 <p>Store bytes in the cache under <code>name</code>.</p>
@@ -1423,8 +1401,6 @@
     <span class="n">raw</span> <span class="o">=</span> <span class="n">download_from_github</span><span class="p">()</span>
     <span class="n">put_cache</span><span class="p">(</span><span class="s2">&quot;my_tool.exe&quot;</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="has_cachename-bool"><code>has_cache(name) -&gt; bool</code></h3>
-<p>Check existence without reading.</p>
 <h3 id="cache_pathname-path"><code>cache_path(name) -&gt; Path</code></h3>
 <p>Return the full path of the cached file, useful for notifications.</p>
 <div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using cached version (</span><span class="si">{</span><span class="n">cache_path</span><span class="p">(</span><span class="s1">&#39;my_tool.exe&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
@@ -1502,10 +1478,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

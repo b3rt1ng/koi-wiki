@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -649,10 +649,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#env" class="md-nav__link">
+  <a href="#secrets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        env
+        secrets
       
     </span>
   </a>
@@ -820,6 +820,90 @@
     <span class="md-ellipsis">
       
         armory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persistence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sshpersist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sshpersist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#duplicate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        duplicate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-transfer-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Transfer (alternative)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Transfer (alternative)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upload64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upload64
       
     </span>
   </a>
@@ -1287,10 +1371,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#env" class="md-nav__link">
+  <a href="#secrets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        env
+        secrets
       
     </span>
   </a>
@@ -1469,6 +1553,90 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persistence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persistence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sshpersist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sshpersist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#duplicate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        duplicate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#file-transfer-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Transfer (alternative)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="File Transfer (alternative)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upload64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upload64
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1556,30 +1724,16 @@ koi ❯ run ps 1 -f apache
 koi ❯ run ps 2 -a
 </code></pre></div>
 <hr />
-<h3 id="env"><code>env</code></h3>
+<h3 id="secrets"><code>secrets</code></h3>
 <p><strong>Platform:</strong> Linux, Windows PowerShell<br />
-<strong>Usage:</strong> <code>run env &lt;id&gt; [-a]</code></p>
-<p>Dumps environment variables and automatically highlights credentials, tokens, and keys based on variable name patterns (<code>pass</code>, <code>token</code>, <code>api</code>, <code>secret</code>, <code>aws</code>, ...) and value patterns (JWT, GitHub PAT, AWS keys, DB connection strings, ...).</p>
-<table>
-<thead>
-<tr>
-<th>Flag</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>-a</code>, <code>--all</code></td>
-<td>Show all variables, not just sensitive ones</td>
-</tr>
-</tbody>
-</table>
-<div class="highlight"><pre><span></span><code>koi ❯ run env 1
-koi ❯ run env 2 -a
+<strong>Usage:</strong> <code>run secrets &lt;id&gt;</code></p>
+<p>Hunts for credentials, API keys, tokens, and sensitive data on the target. On Linux it checks shell history, SSH keys, cloud configs, database configs, .env files, git credentials, and application secrets. On Windows it checks credential manager, registry, browser data, cloud configs, and common secret stores.</p>
+<div class="highlight"><pre><span></span><code>koi ❯ run secrets 1
+koi ❯ run secrets 2
 </code></pre></div>
 <hr />
 <h3 id="netscan"><code>netscan</code></h3>
-<p><strong>Platform:</strong> Linux<br />
+<p><strong>Platform:</strong> Linux, Windows PowerShell<br />
 <strong>Usage:</strong> <code>run netscan &lt;id&gt; [--no-scan] [-s CIDR] [-t N]</code></p>
 <p>Enumerates network interfaces, routing table, ARP neighbors, listening ports, established connections, and DNS configuration. Optionally performs a ping sweep on each detected subnet to discover live hosts.</p>
 <table>
@@ -1614,7 +1768,7 @@ koi ❯ run netscan 1 -s 172.16.10.0/24 -t 2
 </code></pre></div>
 <hr />
 <h3 id="wifi"><code>wifi</code></h3>
-<p><strong>Platform:</strong> Linux<br />
+<p><strong>Platform:</strong> Linux, Windows PowerShell<br />
 <strong>Usage:</strong> <code>run wifi &lt;id&gt;</code></p>
 <p>Enumerates nearby Wi-Fi networks via <code>nmcli</code> and extracts PSK credentials from <code>/etc/wpa_supplicant/wpa_supplicant.conf</code> if readable.</p>
 <div class="highlight"><pre><span></span><code>koi ❯ run wifi 1
@@ -1791,6 +1945,104 @@ koi ❯ run peas 2 -o &quot;C:\Temp\peas.exe&quot;
 <div class="highlight"><pre><span></span><code>koi ❯ run armory 2
 koi ❯ run armory 2 -o &quot;C:\Temp\tools&quot;
 </code></pre></div>
+<hr />
+<h2 id="persistence">Persistence</h2>
+<h3 id="sshpersist"><code>sshpersist</code></h3>
+<p><strong>Platform:</strong> Linux<br />
+<strong>Usage:</strong> <code>run sshpersist &lt;id&gt; [-u USER] [-k PATH] [-t TAG] [-p PORT] [-r] [-n]</code></p>
+<p>Generates an SSH keypair, installs the public key in the target's <code>authorized_keys</code>, and verifies that passwordless login works. If <code>-k</code> is given, uses an existing key instead of generating one. The private key is saved locally under <code>~/.koi/keys/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-u USER</code>, <code>--user USER</code></td>
+<td>Target user (default: the user owning the session)</td>
+</tr>
+<tr>
+<td><code>-k PATH</code>, <code>--key PATH</code></td>
+<td>Use an existing local private key instead of generating one</td>
+</tr>
+<tr>
+<td><code>-t TAG</code>, <code>--tag TAG</code></td>
+<td>Comment embedded in the key (default: <code>koi-&lt;id&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>-p PORT</code>, <code>--port PORT</code></td>
+<td>SSH port for the verification step (default: 22)</td>
+</tr>
+<tr>
+<td><code>-r</code>, <code>--remove</code></td>
+<td>Revoke: remove the matching key from <code>authorized_keys</code></td>
+</tr>
+<tr>
+<td><code>-n</code>, <code>--no-verify</code></td>
+<td>Skip the non-interactive SSH check after installing</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>koi ❯ run sshpersist 1
+koi ❯ run sshpersist 1 -u www-data
+koi ❯ run sshpersist 1 -r -t koi-1
+</code></pre></div>
+<hr />
+<h2 id="session">Session</h2>
+<h3 id="duplicate"><code>duplicate</code></h3>
+<p><strong>Platform:</strong> Linux, Windows PowerShell<br />
+<strong>Usage:</strong> <code>run duplicate &lt;id&gt; [-i IFACE|IP] [-p PORT]</code></p>
+<p>Spawns a new reverse shell from the target back to the listener. Useful to get a second session on the same box, or to redirect the callback to another listener by passing an explicit IP.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i IFACE\|IP</code>, <code>--iface IFACE\|IP</code></td>
+<td>Interface name or IP to call back to</td>
+</tr>
+<tr>
+<td><code>-p PORT</code>, <code>--port PORT</code></td>
+<td>Listener port (default: the port this session connected to)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>koi ❯ run duplicate 1
+koi ❯ run duplicate 1 -i tun0 -p 9001
+</code></pre></div>
+<hr />
+<h2 id="file-transfer-alternative">File Transfer (alternative)</h2>
+<h3 id="upload64"><code>upload64</code></h3>
+<p><strong>Platform:</strong> Linux, Windows PowerShell, Windows CMD<br />
+<strong>Usage:</strong> <code>run upload64 &lt;id&gt; &lt;local_path&gt; [-o REMOTE_PATH] [-c CHUNK_SIZE]</code></p>
+<p>Uploads a file by encoding it as base64 and writing it in chunks through the shell. No side-channel TCP connection needed. Slower than <code>upload</code> but works on restricted targets where only the shell is reachable.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o PATH</code>, <code>--output PATH</code></td>
+<td>Remote destination path</td>
+</tr>
+<tr>
+<td><code>-c N</code>, <code>--chunk-size N</code></td>
+<td>Base64 bytes per command (default: 4096)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>koi ❯ run upload64 1 ./linpeas.sh
+koi ❯ run upload64 2 ./chisel.exe -o &quot;C:\Temp\chisel.exe&quot;
+</code></pre></div>
 
 
 
@@ -1840,10 +2092,10 @@ koi ❯ run armory 2 -o &quot;C:\Temp\tools&quot;
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

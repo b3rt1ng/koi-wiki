@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -542,13 +542,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication-ssh" class="md-nav__link">
+  <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication (ssh)
+        Authentication
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winrm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WinRM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1102,13 +1130,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication-ssh" class="md-nav__link">
+  <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication (ssh)
+        Authentication
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#winrm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WinRM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1186,6 +1242,11 @@
 <td><code>&lt;[user[:pass]@]host&gt;</code></td>
 <td><code>ssh</code> on your machine, <code>sshpass</code> for password auth</td>
 </tr>
+<tr>
+<td><code>winrm</code></td>
+<td><code>&lt;[domain\]user[:pass\|%nthash]@host[:port]&gt;</code></td>
+<td>Nothing extra (pure Python)</td>
+</tr>
 </tbody>
 </table>
 <p>Everything after the target is passed straight through to the transport binary, so any flag you would normally use still works:</p>
@@ -1193,6 +1254,9 @@
 koi ❯ connect ssh root:hunter2@10.10.14.7
 koi ❯ connect ssh -p 2222 -i ~/.ssh/id_ed25519 deploy@10.10.14.7
 koi ❯ connect ssh -J bastion@1.2.3.4 root@10.0.0.9
+koi ❯ connect winrm admin:P@ssw0rd@10.10.14.7
+koi ❯ connect winrm CORP\admin%aad3b435b51404eeaad3b435b51404ee@10.10.14.7
+koi ❯ connect winrm admin:P@ss@10.10.14.7:5986
 </code></pre></div>
 <p>The inline <code>user:pass@host</code> form is a Koi extension, <code>ssh</code> itself does not accept it. Koi splits the password out and feeds it to <code>sshpass</code> instead.</p>
 <hr />
@@ -1207,6 +1271,10 @@ koi ❯ connect ssh -J bastion@1.2.3.4 root@10.0.0.9
 <li>The transport command exits.</li>
 <li>The callback hits the listener and registers as a normal session.</li>
 </ol>
+<div class="admonition note">
+<p class="admonition-title">WinRM is different</p>
+<p>The flow above describes payload-based transports like <code>ssh</code>. WinRM is a <strong>direct</strong> transport: it opens a PowerShell session over WS-Management and the traffic stays on that channel. There is no callback, no detached process, and no dependency on the listener port being reachable from the target. The session registers as <code>windows_ps</code> immediately.</p>
+</div>
 <p>Because of step 5, <strong>the session outlives the <code>ssh</code> process</strong>. <code>ssh</code> connects, fires the payload, and quits within a second or two, the shell it spawned keeps living on its own socket. Nothing downstream, modules, upgrades, logging, treats a <code>connect</code> session differently from one you caught by pasting a payload by hand.</p>
 <p>The delivered one-liner picks its interpreter at runtime, in this order:</p>
 <table>
@@ -1283,7 +1351,8 @@ koi ❯ connect ssh -J bastion@1.2.3.4 root@10.0.0.9
 <p>For the same reason, <code>connect</code> cannot be used through <a href="../go-online/">Torii</a>: it builds its own payload, without the 3-byte Torii header and with a routing-derived address, so the callback would never be routed. Torii payloads have to be crafted by hand.</p>
 </div>
 <hr />
-<h2 id="authentication-ssh">Authentication (ssh)</h2>
+<h2 id="authentication">Authentication</h2>
+<h3 id="ssh">SSH</h3>
 <p>Koi settles authentication <em>before</em> running anything, so <code>ssh</code> never drops into its own password prompt, which would drag the host key question along with it into a half-driven terminal.</p>
 <table>
 <thead>
@@ -1322,6 +1391,38 @@ koi ❯ connect ssh -J bastion@1.2.3.4 root@10.0.0.9
 <li><strong>Host keys are accepted on first sight.</strong> Koi injects <code>-o StrictHostKeyChecking=accept-new</code> unless you already passed your own <code>StrictHostKeyChecking</code> value, in which case yours wins.</li>
 <li><strong><code>sshpass</code> exit codes are translated.</strong> Code <code>5</code> is reported as <em>invalid or incorrect password</em>, code <code>6</code> as <em>host key unknown or changed</em>, rather than a bare number.</li>
 </ul>
+<h3 id="winrm">WinRM</h3>
+<table>
+<thead>
+<tr>
+<th>What you typed</th>
+<th>What Koi does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user:pass@host</code></td>
+<td>Password auth over NTLMv2</td>
+</tr>
+<tr>
+<td><code>user%nthash@host</code></td>
+<td>Pass-the-hash (32 hex chars)</td>
+</tr>
+<tr>
+<td><code>DOMAIN\user:pass@host</code></td>
+<td>Domain-joined auth</td>
+</tr>
+<tr>
+<td><code>user@host</code> (no pass, no hash)</td>
+<td>Prompts for the password</td>
+</tr>
+<tr>
+<td><code>user@host:5986</code></td>
+<td>Custom port (default is 5985)</td>
+</tr>
+</tbody>
+</table>
+<p>WinRM auth is pure Python, no external tools needed. The NTLM handshake and WS-Management framing are handled internally.</p>
 <hr />
 <h2 id="tab-completion">Tab completion</h2>
 <p><code>connect</code> completes in two stages:</p>
@@ -1349,7 +1450,10 @@ koi ❯ connect ssh &lt;TAB&gt;      # Host aliases from ~/.ssh/config
 <div class="highlight"><pre><span></span><code>src/koi/utils/connect/
 ├── __init__.py   # TRANSPORTS registry + get_transport()
 ├── base.py       # Target dataclass + Transport base class
-└── ssh.py        # SshTransport
+├── ntlm.py       # NTLMv2 auth (used by WinRM)
+├── ssh.py        # SshTransport
+├── winrm.py      # WinrmTransport
+└── wsman.py      # WS-Management client (used by WinRM)
 </code></pre></div>
 <p>A new transport is one file: subclass <code>Transport</code>, set three strings, implement two methods.</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DockerTransport</span><span class="p">(</span><span class="n">Transport</span><span class="p">):</span>
@@ -1414,10 +1518,10 @@ koi ❯ connect ssh &lt;TAB&gt;      # Host aliases from ~/.ssh/config
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

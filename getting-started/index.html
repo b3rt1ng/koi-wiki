@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -333,10 +333,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-users" class="md-nav__link">
+  <a href="#kali-linux-apt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For users
+        Kali Linux (apt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-distributions-pipx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other distributions (pipx)
       
     </span>
   </a>
@@ -1085,10 +1096,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#for-users" class="md-nav__link">
+  <a href="#kali-linux-apt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        For users
+        Kali Linux (apt)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-distributions-pipx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other distributions (pipx)
       
     </span>
   </a>
@@ -1174,8 +1196,15 @@
 
 <h1 id="getting-started">Getting Started</h1>
 <h2 id="installation">Installation</h2>
-<p>Koi is distributed as a Python package and managed with <code>pipx</code>, which keeps it isolated from the system Python.</p>
-<h3 id="for-users">For users</h3>
+<h3 id="kali-linux-apt">Kali Linux (apt)</h3>
+<p>Koi is packaged in the official Kali repositories:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>koi
+</code></pre></div>
+<p>To update later:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>koi
+</code></pre></div>
+<h3 id="other-distributions-pipx">Other distributions (pipx)</h3>
+<p>On systems without the Kali repos, install from PyPI with <code>pipx</code>:</p>
 <div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span>koi-handler
 </code></pre></div>
 <p>To update later:</p>
@@ -1344,7 +1373,7 @@ koi(1 session) ❯
 </div>
 <hr />
 <h2 id="getting-help">Getting help</h2>
-<p>From inside the listener prompt, type <code>help</code> to see all available commands with their syntax.</p>
+<p>From inside the listener prompt, type <code>help</code> to see the most common commands. Use <code>help -a</code> for the full list, or <code>help &lt;command&gt;</code> for details on a specific command.</p>
 <p>See <a href="../cli-reference/">CLI Reference</a> for the full command documentation.</p>
 
 
@@ -1395,10 +1424,10 @@ koi(1 session) ❯
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

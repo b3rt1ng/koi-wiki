@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -453,6 +453,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#encrypt-idtag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        encrypt &lt;id|tag&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag-idtag-name" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -523,6 +534,50 @@
     <span class="md-ellipsis">
       
         obfuscator [iface]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#import-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        import &lt;path&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unimport-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unimport &lt;name&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ifconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ifconfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        settings
       
     </span>
   </a>
@@ -1258,6 +1313,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#encrypt-idtag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        encrypt &lt;id|tag&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag-idtag-name" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1328,6 +1394,50 @@
     <span class="md-ellipsis">
       
         obfuscator [iface]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#import-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        import &lt;path&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unimport-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unimport &lt;name&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ifconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ifconfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        settings
       
     </span>
   </a>
@@ -1460,8 +1570,14 @@
 <td>Upgrade a session to a full PTY</td>
 </tr>
 <tr>
+<td><code>encrypt</code></td>
+<td><code>tls</code></td>
+<td><code>encrypt &lt;id\|tag&gt;</code></td>
+<td>Upgrade a session to TLS-encrypted traffic</td>
+</tr>
+<tr>
 <td><code>kill</code></td>
-<td>-</td>
+<td><code>rm</code>, <code>terminate</code></td>
 <td><code>kill &lt;id\|tag&gt;</code></td>
 <td>Terminate and remove a session</td>
 </tr>
@@ -1520,6 +1636,30 @@
 <td>Open the interactive payload obfuscator</td>
 </tr>
 <tr>
+<td><code>import</code></td>
+<td>-</td>
+<td><code>import &lt;path&gt;</code></td>
+<td>Import an external module from a .py file</td>
+</tr>
+<tr>
+<td><code>unimport</code></td>
+<td>-</td>
+<td><code>unimport &lt;name&gt;</code></td>
+<td>Remove a previously imported external module</td>
+</tr>
+<tr>
+<td><code>ifconfig</code></td>
+<td><code>ipconfig</code></td>
+<td><code>ifconfig</code></td>
+<td>Show local interfaces and IPs</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td><code>tweaks</code></td>
+<td><code>settings</code></td>
+<td>Interactive config editor</td>
+</tr>
+<tr>
 <td><code>logs</code></td>
 <td><code>log</code></td>
 <td><code>logs</code></td>
@@ -1540,8 +1680,8 @@
 <tr>
 <td><code>help</code></td>
 <td><code>h</code>, <code>?</code></td>
-<td><code>help</code></td>
-<td>Show the command reference</td>
+<td><code>help [-a] [command]</code></td>
+<td>Show common commands, <code>-a</code> for all, or details on one</td>
 </tr>
 <tr>
 <td><code>exit</code></td>
@@ -1597,6 +1737,9 @@
 <li><strong>Windows:</strong> fetches and executes <a href="https://github.com/antonioCoco/ConPtyShell">ConPtyShell</a> via a local HTTP staging server.</li>
 </ul>
 <p>The session logger is started at this point. See <a href="../logs/">Logging &amp; Review</a>.</p>
+<hr />
+<h3 id="encrypt-idtag"><code>encrypt &lt;id|tag&gt;</code></h3>
+<p>Wraps an existing session in TLS. Koi sends a small Python (Linux) or PowerShell (Windows) payload that reconnects over TLS on the same port. The cleartext session is replaced in place, nothing else changes: the id, tag, upgrade state and log all carry over.</p>
 <hr />
 <h3 id="tag-idtag-name"><code>tag &lt;id|tag&gt; [name]</code></h3>
 <p>Assigns a short name to a session so you can reference it by tag instead of numeric ID. Omitting <code>name</code> clears the tag.</p>
@@ -1655,8 +1798,10 @@ koi ❯ run download 1 /etc/shadow -o shadow.txt
 <div class="highlight"><pre><span></span><code>koi ❯ connect ssh root@10.10.14.7
 koi ❯ connect ssh root:hunter2@10.10.14.7
 koi ❯ connect ssh -p 2222 -i ~/.ssh/id_ed25519 deploy@10.10.14.7
+koi ❯ connect winrm admin:P@ssw0rd@10.10.14.7
+koi ❯ connect winrm CORP\admin%aad3b435b51404eeaad3b435b51404ee@10.10.14.7
 </code></pre></div>
-<p><code>ssh</code> is currently the only transport. Extra arguments are passed through to it untouched. The callback address is derived from your routing table, and the session survives the <code>ssh</code> process exiting. See <a href="../connect/">Connecting Out</a> for the full picture.</p>
+<p>Available transports: <code>ssh</code> and <code>winrm</code>. <code>ssh</code> passes extra arguments through to the <code>ssh</code> binary untouched, and the callback address is derived from your routing table. <code>winrm</code> uses NTLMv2 auth with pure Python, no external dependencies. See <a href="../connect/">Connecting Out</a> for the full picture.</p>
 <hr />
 <h3 id="tunnel-startstatusstop-id-cidr"><code>tunnel &lt;start|status|stop&gt; &lt;id&gt; [cidr...]</code></h3>
 <p>Turns a session into a Layer 3 pivot. <code>tunnel start</code> creates a TUN interface on your side (needs root; Koi elevates only the <code>ip</code> commands with <code>sudo</code>), deploys a userland agent to the target and routes the given CIDRs through it. <code>status</code> shows the live state, <code>stop</code> tears everything down.</p>
@@ -1674,6 +1819,25 @@ koi ❯ payload          # all interfaces
 <hr />
 <h3 id="obfuscator-iface"><code>obfuscator [iface]</code></h3>
 <p>Opens the interactive TUI obfuscator to layer obfuscation techniques on a payload. Can also be launched as a standalone command: <code>koifuscator [iface]</code>.</p>
+<hr />
+<h3 id="import-path"><code>import &lt;path&gt;</code></h3>
+<p>Loads an external module from a <code>.py</code> file on disk. The file must define a <code>KoiModule</code> subclass with a unique <code>name</code>. The module becomes immediately available and persists across restarts (the path is stored in <code>~/.koi/modules.json</code>).</p>
+<div class="highlight"><pre><span></span><code>koi ❯ import /home/user/tools/my_enum.py
+</code></pre></div>
+<p>Name collisions with built-in modules or other imports are rejected with a clear error.</p>
+<hr />
+<h3 id="unimport-name"><code>unimport &lt;name&gt;</code></h3>
+<p>Removes a previously imported external module by its <code>name</code>. Built-in modules cannot be removed. The module disappears immediately from <code>modules</code> and <code>run</code>.</p>
+<div class="highlight"><pre><span></span><code>koi ❯ unimport my_enum
+</code></pre></div>
+<hr />
+<h3 id="ifconfig"><code>ifconfig</code></h3>
+<p>Prints local network interfaces and their IP addresses. Handy for picking the right callback interface when crafting payloads.</p>
+<p>Alias: <code>ipconfig</code>.</p>
+<hr />
+<h3 id="settings"><code>settings</code></h3>
+<p>Opens an interactive configuration editor in the terminal. Navigate with arrow keys, Enter to toggle booleans or edit values, Esc to save and quit. Changes are written to <code>~/.koi/config.json</code> and apply immediately. Invalid values are shown in red and skipped on save.</p>
+<p>Alias: <code>tweaks</code>.</p>
 <hr />
 <h3 id="stop-start"><code>stop</code> / <code>start</code></h3>
 <p><code>stop</code> pauses the listener: the socket stays open but incoming connections are refused (except ConPtyShell callbacks for in-progress upgrades). <code>start</code> resumes accepting connections. The current prompt indicates the paused state with a <code>[PAUSED]</code> tag.</p>
@@ -1708,7 +1872,7 @@ koi ❯ payload          # all interfaces
 </tr>
 <tr>
 <td><code>koireview &lt;name&gt;</code></td>
-<td>Replay a session log with timestamps</td>
+<td>Replay a session log. Filters PTY keystroke echo for clean output</td>
 </tr>
 <tr>
 <td><code>koireview -c</code></td>
@@ -1775,10 +1939,10 @@ koi ❯ payload          # all interfaces
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
